@@ -4,50 +4,168 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lotus AI</title>
+
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background: #101020;
+  margin: 0;
+  padding: 20px;
+  background: #090611;
   color: white;
-  font-family: Arial;
+  font-family: Arial, sans-serif;
+}
+
+header {
   text-align: center;
-  padding: 30px 15px;
+  padding: 25px 0;
 }
-h1 { color: #a78bfa; }
+
+.logo {
+  font-size: 55px;
+}
+
+h1 {
+  font-size: 35px;
+  background: linear-gradient(90deg,#c084fc,#ff65c3);
+  color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  color: #aaa;
+}
+
 .box {
-  background: #202039;
-  padding: 25px;
-  border-radius: 15px;
-  margin-top: 30px;
+  background: #191126;
+  border: 1px solid #623b83;
+  border-radius: 18px;
+  padding: 20px;
+  margin: 20px 0;
 }
+
+h2 {
+  color: #e6a6ff;
+}
+
 textarea {
-  width: 95%;
-  height: 100px;
-  border-radius: 10px;
-  padding: 10px;
-}
-button {
-  background: #8055ff;
+  width: 100%;
+  height: 110px;
+  background: #090611;
   color: white;
-  padding: 14px 25px;
+  border: 1px solid #8050a8;
+  border-radius: 12px;
+  padding: 15px;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 12px;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  background: linear-gradient(90deg,#8538d4,#ed4ba8);
+}
+
+.upload {
+  display: block;
+  padding: 20px;
+  text-align: center;
+  border: 2px dashed #a45be5;
+  border-radius: 12px;
   margin-top: 15px;
+}
+
+input[type=file] {
+  width: 100%;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  color: #888;
+  padding: 25px;
 }
 </style>
 </head>
+
 <body>
 
-<h1>🌸 LOTUS AI</h1>
-<p>AI Video Generator</p>
+<header>
+<div class="logo">🌸</div>
+<h1>LOTUS AI</h1>
+<p class="subtitle">Create Amazing AI Videos</p>
+</header>
 
 <div class="box">
-<h2>Create Your AI Video</h2>
-<textarea placeholder="Describe your video..."></textarea>
-<br>
-<button onclick="alert('AI video generation will be connected soon!')">
-Generate Video
+<h2>🎬 Text To Video</h2>
+<p>Describe your dream video</p>
+
+<textarea id="prompt" placeholder="Describe your video here..."></textarea>
+
+<button onclick="generateVideo()">
+✨ Generate Video
 </button>
+<p id="message"></p>
 </div>
+
+<div class="box">
+<h2>🖼️ Image To Video</h2>
+<p>Upload an image to get started</p>
+
+<div class="upload">
+<input type="file" accept="image/*" id="image">
+</div>
+
+<button onclick="uploadImage()">
+Create Video
+</button>
+<p id="imageMessage"></p>
+</div>
+
+<div class="box">
+<h2>🎨 My Creations</h2>
+<p>Your generated videos will appear here.</p>
+</div>
+
+<footer>
+<p>Made with 🌸 Lotus AI</p>
+<p>AI Video Creation Studio</p>
+</footer>
+
+<script>
+function generateVideo() {
+  const prompt = document.getElementById("prompt").value;
+
+  if (!prompt.trim()) {
+    document.getElementById("message").innerText =
+    "Please enter a video description.";
+    return;
+  }
+
+  document.getElementById("message").innerText =
+  "Video generation service will be connected soon!";
+}
+
+function uploadImage() {
+  const image = document.getElementById("image").files[0];
+
+  if (!image) {
+    document.getElementById("imageMessage").innerText =
+    "Please select an image first.";
+    return;
+  }
+
+  document.getElementById("imageMessage").innerText =
+  "Image selected successfully! Video service will be connected soon.";
+}
+</script>
 
 </body>
 </html>
