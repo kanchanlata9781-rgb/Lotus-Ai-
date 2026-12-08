@@ -3,169 +3,110 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lotus AI</title>
-
+<title>LOTUS AI</title>
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b16;color:white;
+ font-family:Arial,sans-serif;padding:20px;
 }
-
-body {
-  margin: 0;
-  padding: 20px;
-  background: #090611;
-  color: white;
-  font-family: Arial, sans-serif;
+header{text-align:center;padding:25px 0}
+.logo{font-size:45px}
+h1{
+ font-size:34px;
+ background:linear-gradient(90deg,#a78bfa,#38bdf8);
+ color:transparent;background-clip:text;
 }
-
-header {
-  text-align: center;
-  padding: 25px 0;
+header p{color:#9ca3af}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+nav button,.action{
+ border:0;border-radius:12px;padding:13px;
+ background:#222944;color:white;font-weight:bold;
 }
-
-.logo {
-  font-size: 55px;
+nav button.active,.action{
+ background:linear-gradient(90deg,#7c3aed,#2563eb);
 }
-
-h1 {
-  font-size: 35px;
-  background: linear-gradient(90deg,#c084fc,#ff65c3);
-  color: transparent;
-  background-clip: text;
+.card{
+ max-width:650px;margin:25px auto;
+ background:#141b30;border:1px solid #303b5c;
+ border-radius:20px;padding:22px;
 }
-
-.subtitle {
-  color: #aaa;
+h2{color:#c4b5fd}
+textarea{
+ width:100%;height:120px;padding:15px;
+ border-radius:12px;border:1px solid #475569;
+ background:#080e20;color:white;font-size:16px;
 }
-
-.box {
-  background: #191126;
-  border: 1px solid #623b83;
-  border-radius: 18px;
-  padding: 20px;
-  margin: 20px 0;
-}
-
-h2 {
-  color: #e6a6ff;
-}
-
-textarea {
-  width: 100%;
-  height: 110px;
-  background: #090611;
-  color: white;
-  border: 1px solid #8050a8;
-  border-radius: 12px;
-  padding: 15px;
-  font-size: 15px;
-}
-
-button {
-  width: 100%;
-  padding: 15px;
-  margin-top: 12px;
-  border: none;
-  border-radius: 12px;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  background: linear-gradient(90deg,#8538d4,#ed4ba8);
-}
-
-.upload {
-  display: block;
-  padding: 20px;
-  text-align: center;
-  border: 2px dashed #a45be5;
-  border-radius: 12px;
-  margin-top: 15px;
-}
-
-input[type=file] {
-  width: 100%;
-  margin-top: 15px;
-}
-
-footer {
-  text-align: center;
-  color: #888;
-  padding: 25px;
-}
+.action{width:100%;margin-top:12px;font-size:16px}
+.panel{display:none}
+.panel.show{display:block}
+.note{color:#a5b4fc;font-size:13px;line-height:1.6}
+footer{text-align:center;color:#64748b;margin:35px 0}
 </style>
 </head>
-
 <body>
 
 <header>
 <div class="logo">🌸</div>
 <h1>LOTUS AI</h1>
-<p class="subtitle">Create Amazing AI Videos</p>
+<p>Your Personal AI Assistant</p>
 </header>
 
-<div class="box">
-<h2>🎬 Text To Video</h2>
-<p>Describe your dream video</p>
+<nav>
+<button class="active" onclick="show('chat',this)">💬 AI Chat</button>
+<button onclick="show('image',this)">🎨 AI Image</button>
+<button onclick="show('video',this)">🎬 AI Video</button>
+</nav>
 
-<textarea id="prompt" placeholder="Describe your video here..."></textarea>
+<section id="chat" class="card panel show">
+<h2>💬 Chat with Lotus AI</h2>
+<p>Ask anything and explore AI.</p>
+<textarea id="chatPrompt" placeholder="Ask Lotus AI anything..."></textarea>
+<button class="action" onclick="connect('chat')">Send Message ➤</button>
+<p class="note" id="chatStatus">AI service connection required.</p>
+</section>
 
-<button onclick="generateVideo()">
-✨ Generate Video
-</button>
-<p id="message"></p>
-</div>
+<section id="image" class="card panel">
+<h2>🎨 AI Image Generator</h2>
+<p>Describe the image you want to create.</p>
+<textarea id="imagePrompt" placeholder="Describe your dream image..."></textarea>
+<button class="action" onclick="connect('image')">Generate Image ✨</button>
+<p class="note" id="imageStatus">Image generation API connection required.</p>
+</section>
 
-<div class="box">
-<h2>🖼️ Image To Video</h2>
-<p>Upload an image to get started</p>
-
-<div class="upload">
-<input type="file" accept="image/*" id="image">
-</div>
-
-<button onclick="uploadImage()">
-Create Video
-</button>
-<p id="imageMessage"></p>
-</div>
-
-<div class="box">
-<h2>🎨 My Creations</h2>
-<p>Your generated videos will appear here.</p>
-</div>
+<section id="video" class="card panel">
+<h2>🎬 AI Video Generator</h2>
+<p>Turn your creative ideas into videos.</p>
+<textarea id="videoPrompt" placeholder="Describe your video idea..."></textarea>
+<button class="action" onclick="connect('video')">Generate Video 🎥</button>
+<p class="note" id="videoStatus">Video generation API connection required.</p>
+</section>
 
 <footer>
-<p>Made with 🌸 Lotus AI</p>
-<p>AI Video Creation Studio</p>
+🌸 LOTUS AI © 2026<br>
+Made with AI Technology
 </footer>
 
 <script>
-function generateVideo() {
-  const prompt = document.getElementById("prompt").value;
-
-  if (!prompt.trim()) {
-    document.getElementById("message").innerText =
-    "Please enter a video description.";
-    return;
-  }
-
-  document.getElementById("message").innerText =
-  "Video generation service will be connected soon!";
+function show(id,btn){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));
+ document.getElementById(id).classList.add('show');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
 }
-
-function uploadImage() {
-  const image = document.getElementById("image").files[0];
-
-  if (!image) {
-    document.getElementById("imageMessage").innerText =
-    "Please select an image first.";
-    return;
-  }
-
-  document.getElementById("imageMessage").innerText =
-  "Image selected successfully! Video service will be connected soon.";
+function connect(type){
+ const messages={
+ chat:'Chat AI API is not connected yet.',
+ image:'Image generation API is not connected yet.',
+ video:'Video generation API is not connected yet.'
+ };
+ const field=document.getElementById(type+'Prompt');
+ if(!field.value.trim()){
+ alert('Please enter your prompt first!');
+ return;
+ }
+ document.getElementById(type+'Status').textContent=messages[type]+' We will connect this service next.';
 }
 </script>
-
 </body>
 </html>
